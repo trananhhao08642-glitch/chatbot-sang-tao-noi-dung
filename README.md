@@ -11,7 +11,7 @@ Chatbot tiếng Việt giúp viết nội dung bán hàng và mạng xã hội. 
 - Trả lời câu hỏi về viết bài, video, hashtag, SEO, kế hoạch nội dung, quy định quảng cáo và các chủ đề khác trong kho 35 mục.
 - Từ một phiếu thông tin sản phẩm, làm ra 7 bài đăng, 7 ảnh, 1 video 15 giây và lịch đăng.
 - Soát bài viết bằng 7 quy tắc trước khi đăng.
-- Chạy được khi không có AI. Muốn AI viết lại thì nhập khóa Gemini của riêng mình trong phần cài đặt; khóa chỉ lưu trên trình duyệt của người dùng.
+- Trả lời từ kho dữ liệu riêng nằm ngay trong tệp, chạy không cần mạng và không gọi dịch vụ AI nào.
 
 ## Kết quả kiểm thử
 

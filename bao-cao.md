@@ -11,9 +11,9 @@ Chatbot hiểu đúng 90,7% trong 355 câu hỏi chưa từng học, so với 46
 | Kho tri thức | 35 mục, khoảng 2.500 chữ | 19 mục từ bản đầu đã biên tập lại, 16 mục viết mới (Claude soạn) | Nội dung trả lời |
 | Nguồn tham khảo | 39 đường link, mục nào cũng có ít nhất một | Trang chính thức, báo cáo, blog chuyên ngành và bài báo | Đối chiếu nội dung |
 | Câu dạy bot | 2.639 câu | 2.060 câu Gemini soạn, 105 câu Claude soạn, 71 câu của bản đầu, 403 tên mục và từ khóa | Học cách nhận ra chủ đề |
-| Từ khóa và từ đồng nghĩa | 375 cụm và 44 cặp | Bản đầu và Claude soạn | Hỗ trợ nhận ra chủ đề |
+| Từ khóa và từ đồng nghĩa | 374 cụm và 44 cặp | Bản đầu và Claude soạn | Hỗ trợ nhận ra chủ đề |
 | Câu chấm điểm cuối | 355 câu | Gemini 3.6 Flash (190) và Gemini 3.5 Flash Lite (165) soạn | Chấm điểm |
-| Mẫu cho 8 ngành hàng | 7 loại bài, 3 giọng viết | Claude soạn | Viết bài khi không có AI |
+| Mẫu cho 8 ngành hàng | 7 loại bài, 3 giọng viết | Claude soạn | Viết bài |
 | Hình minh họa và nhạc nền | 8 hình, 1 đoạn nhạc | Tạo bằng mã lệnh, không lấy của ai | Ảnh và video |
 
 Nội dung trong kho được viết lại bằng lời riêng, không trích nguyên văn. Nguồn xác nhận các ý chính; ví dụ và một số lời khuyên nhỏ vẫn là tự soạn. Không có câu nào lấy từ người dùng thật. Toàn bộ dữ liệu nằm trong tệp du-lieu-chatbot.xlsx.
@@ -25,7 +25,7 @@ Nội dung trong kho được viết lại bằng lời riêng, không trích ng
 3. **Tính xác suất:** mô hình hồi quy softmax với 7.000 đặc trưng (từ, cụm từ, từ có dấu) cho điểm 35 chủ đề và nhóm “ngoài lĩnh vực”. Mô hình chạy trên trình duyệt, không cần mạng.
 4. **Gộp điểm:** 75% từ mô hình, 25% từ độ khớp từ khóa (TF-IDF).
 5. **Quyết định:** điểm đủ cao thì trả lời; chưa chắc thì hỏi lại kèm ba chủ đề gần nhất; ngoài lĩnh vực thì nói rõ là không có dữ liệu.
-6. **Viết câu trả lời:** có khóa Gemini thì AI viết dựa trên kho tri thức; không có khóa hoặc lỗi mạng thì dùng nội dung có sẵn và báo lý do.
+6. **Trả lời:** lấy nội dung từ kho tri thức riêng kèm ví dụ và nguồn. Chatbot không gọi Gemini hay dịch vụ AI nào khác khi chạy.
 
 ## Cách làm trọn bộ 7 ngày
 
@@ -55,16 +55,14 @@ Bản đầu chỉ có 19 chủ đề, nên các câu về 16 chủ đề mới 
 
 ### Kiểm tra trên trình duyệt
 
-Đã thử trong Chromium ở cỡ điện thoại, máy tính bảng và máy tính, cả nền sáng và nền tối, không có lỗi JavaScript. Đã thử tạo bài, thêm ảnh, xuất gói ZIP, xuất video, tìm kho, chấm điểm, và trường hợp Gemini hết lượt. Gemini thật viết lại cả tuần mất khoảng 14 đến 25 giây trong hai lần thử.
+Đã thử trong Chromium ở cỡ điện thoại, máy tính bảng và máy tính, cả nền sáng và nền tối, không có lỗi JavaScript. Đã thử tạo bài, thêm ảnh, xuất gói ZIP, xuất video, tìm kho và chấm điểm. Chatbot không gửi yêu cầu mạng nào trong lúc thử.
 
 ## Giới hạn
 
 - Câu dạy và câu chấm đều do các mô hình Gemini soạn. Người dùng thật có thể hỏi khác, nên kết quả thực tế có thể thấp hơn.
 - Phép đo chỉ cho biết bot tìm đúng chủ đề hay không. Chất lượng bài viết mới được đọc bằng mắt, chưa chấm điểm.
-- Khóa Gemini dùng khi thử không có lượt tìm Google, nên phần tra cứu web chưa thử được.
 - Video xuất tốt trên Chromium. Chưa thử trên Safari và iPhone.
 - Phần luật tóm tắt từ bài giải thích, chưa đối chiếu văn bản luật gốc.
-- Nếu nhiều người dùng chung một khóa Gemini, cần máy chủ trung gian giữ khóa, theo [khuyến nghị của Google](https://ai.google.dev/gemini-api/docs/api-key?hl=en).
 
 ## Nguồn
 
@@ -77,4 +75,4 @@ Các trang được mở để đối chiếu ngày 30/12/2026, trừ trang Wiki
 - **Kế hoạch:** [Buffer, trụ cột nội dung](https://buffer.com/resources/content-pillars-for-social-media/), [Sprout Social, lịch nội dung](https://sproutsocial.com/insights/social-media-calendar/), [HubSpot, giọng thương hiệu](https://blog.hubspot.com/marketing/brand-voice), [Shopify, chân dung khách hàng](https://www.shopify.com/blog/what-is-buyer-persona), [Mailchimp, phễu nội dung](https://mailchimp.com/resources/content-marketing-funnel/), [HubSpot, brief](https://blog.hubspot.com/marketing/creative-brief), [Hootsuite, ý tưởng](https://blog.hootsuite.com/content-idea-cheat-sheet/), [Sprout Social, tái sử dụng](https://sproutsocial.com/insights/repurposing-content-for-social-media/)
 - **Đo lường:** [Hootsuite, tỷ lệ tương tác](https://blog.hootsuite.com/calculate-engagement-rate/), [Mailchimp, A/B test](https://mailchimp.com/resources/how-long-to-run-an-ab-test/), [Google Analytics, UTM](https://support.google.com/analytics/answer/10917952?hl=en)
 - **Luật và an toàn:** [LuatVietnam, quy định với KOL](https://luatvietnam.vn/linh-vuc-khac/kols-quang-cao-san-pham-can-luu-y-04-quy-dinh-moi-tu-01-01-2026-883-106335-article.html), [LuatVietnam, dùng từ “nhất”](https://luatvietnam.vn/tin-van-ban-moi/tai-lieu-chung-minh-de-quang-cao-duoc-su-dung-cac-tu-nhat-duy-nhat-tot-nhat-so-mot-186-109322-article.html), [TikTok, nội dung AI](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content), [Luật Minh Khuê, nhãn AI](https://luatminhkhue.vn/yeu-cau-bat-buoc-doi-voi-noi-dung-tao-boi-ai-tu-1-3-2026.aspx), [TikTok, nhạc thương mại](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/commercial-use-of-music-on-tiktok), [Creative Commons BY-NC](https://creativecommons.org/licenses/by-nc/2.0/deed.en)
-- **Cộng đồng và công cụ:** [Hootsuite, chăm sóc khách](https://blog.hootsuite.com/social-media-customer-service/), [GHN, chọn KOC](https://ghn.vn/blogs/tip-ban-hang/koc-la-gi-cach-chon-koc-giup-shop-day-doanh-so), [Hootsuite, UGC](https://blog.hootsuite.com/user-generated-content-ugc/), [Google, viết prompt](https://ai.google.dev/gemini-api/docs/prompting-strategies)
+- **Cộng đồng và công cụ:** [Hootsuite, chăm sóc khách](https://blog.hootsuite.com/social-media-customer-service/), [GHN, chọn KOC](https://ghn.vn/blogs/tip-ban-hang/koc-la-gi-cach-chon-koc-giup-shop-day-doanh-so), [Hootsuite, UGC](https://blog.hootsuite.com/user-generated-content-ugc/), [Prompt Engineering Guide, viết prompt](https://www.promptingguide.ai/introduction/tips)
