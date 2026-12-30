@@ -15,7 +15,7 @@ Chatbot tiếng Việt giúp viết nội dung bán hàng và mạng xã hội. 
 
 ## Kết quả kiểm thử
 
-Chatbot nhận đúng 322/355 câu hỏi chưa từng học (90,7%). Bản đầu đúng 166/355 câu (46,8%). Cách đo và giới hạn được ghi trong báo cáo.
+Chatbot nhận đúng ngay 117/168 câu hỏi mới (69,6%), bản đầu đúng 58/168 câu (34,5%). Với câu trong lĩnh vực, mục đúng nằm trong ba mục gần nhất ở 130/138 câu. Cách đo và giới hạn được ghi trong báo cáo.
 
 ## Trong repo có gì
 
@@ -29,4 +29,4 @@ Chatbot nhận đúng 322/355 câu hỏi chưa từng học (90,7%). Bản đầ
 
 ## Công cụ đã dùng
 
-Chatbot được làm cùng Claude (viết mã, soạn kho tri thức và báo cáo). Phần lớn câu dạy và câu kiểm thử do Gemini soạn. Phông chữ Be Vietnam Pro dùng giấy phép SIL OFL 1.1.
+Chatbot được làm cùng Claude (viết mã, soạn kho tri thức, câu dạy bot, câu kiểm thử và báo cáo). Phông chữ Be Vietnam Pro dùng giấy phép SIL OFL 1.1.

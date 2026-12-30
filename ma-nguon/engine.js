@@ -56,7 +56,7 @@ function route(q,S){
   if(po>=t0.s&&!(dom&&po<0.6&&t0.s>0.2)||(!all.cover&&!t0.ph))return{t:"out",s:po,all:all,dom:dom};
   if(t0.s>=PH||t0.s>=PL&&t0.s>1.8*all[1].s)return{t:ex?"ex":"kb",d:t0.d,s:t0.s,all:all};
   return{t:"suggest",all:all,s:t0.s}}
-var PH=0.32,PL=0.15,WK=0.25;
+var PH=0.32,PL=0.15,WK=0.4;
 /* Gộp xác suất của bộ phân loại với điểm từ khóa */
 function rankAll(q){var p=classify(q),r=rank(norm(q)).map(function(x){return{d:x.d,ph:x.ph,s:(p[x.d.id]||0)*(1-WK)+Math.min(x.s,1)*WK}}).sort(function(a,b){return b.s-a.s});r.po=(p.out||0)*(1-WK);r.cover=p.cover;return r}
 function p0(n){return" "+n+" "}

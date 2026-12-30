@@ -2,7 +2,7 @@
 
 30 thg 12, 2026
 
-Chatbot hiểu đúng 90,7% trong 355 câu hỏi chưa từng học, so với 46,8% của bản đầu. Từ một phiếu thông tin sản phẩm, chatbot làm ra 7 bài đăng, 7 ảnh và 1 video 15 giây ngay trên trình duyệt.
+Chatbot trả lời từ kho dữ liệu riêng gồm 35 chủ đề, không gọi dịch vụ AI nào khi chạy. Bot nhận đúng ngay 69,6% trong 168 câu hỏi mới, so với 34,5% của bản đầu. Từ một phiếu thông tin sản phẩm, chatbot làm ra 7 bài đăng, 7 ảnh và 1 video 15 giây ngay trên trình duyệt.
 
 ## Dữ liệu tạo nên chatbot
 
@@ -10,20 +10,20 @@ Chatbot hiểu đúng 90,7% trong 355 câu hỏi chưa từng học, so với 46
 | --- | --- | --- | --- |
 | Kho tri thức | 35 mục, khoảng 2.500 chữ | 19 mục từ bản đầu đã biên tập lại, 16 mục viết mới (Claude soạn) | Nội dung trả lời |
 | Nguồn tham khảo | 39 đường link, mục nào cũng có ít nhất một | Trang chính thức, báo cáo, blog chuyên ngành và bài báo | Đối chiếu nội dung |
-| Câu dạy bot | 2.639 câu | 2.060 câu Gemini soạn, 105 câu Claude soạn, 71 câu của bản đầu, 403 tên mục và từ khóa | Học cách nhận ra chủ đề |
+| Câu dạy bot | 2.154 câu | 1.680 câu Claude soạn, 71 câu của bản đầu, 403 tên mục và từ khóa | Học cách nhận ra chủ đề |
 | Từ khóa và từ đồng nghĩa | 374 cụm và 44 cặp | Bản đầu và Claude soạn | Hỗ trợ nhận ra chủ đề |
-| Câu chấm điểm cuối | 355 câu | Gemini 3.6 Flash (190) và Gemini 3.5 Flash Lite (165) soạn | Chấm điểm |
+| Câu chấm điểm | 211 câu vòng 1 (sau đó thành câu dạy) và 168 câu vòng 2 | Claude soạn | Chấm điểm |
 | Mẫu cho 8 ngành hàng | 7 loại bài, 3 giọng viết | Claude soạn | Viết bài |
 | Hình minh họa và nhạc nền | 8 hình, 1 đoạn nhạc | Tạo bằng mã lệnh, không lấy của ai | Ảnh và video |
 
-Nội dung trong kho được viết lại bằng lời riêng, không trích nguyên văn. Nguồn xác nhận các ý chính; ví dụ và một số lời khuyên nhỏ vẫn là tự soạn. Không có câu nào lấy từ người dùng thật. Toàn bộ dữ liệu nằm trong tệp du-lieu-chatbot.xlsx.
+Nội dung trong kho được viết lại bằng lời riêng, không trích nguyên văn. Nguồn xác nhận các ý chính; ví dụ và một số lời khuyên nhỏ vẫn là tự soạn. Không có câu nào lấy từ người dùng thật. Bản thử trước đây có dùng Gemini để soạn câu mẫu và viết bài; bản này đã bỏ các câu đó, bỏ phần viết bài bằng Gemini và dạy lại mô hình. Một số quy tắc tìm kiếm và từ đồng nghĩa được chỉnh từ hồi bản thử nên vẫn giữ lại. Toàn bộ dữ liệu nằm trong tệp du-lieu-chatbot.xlsx.
 
 ## Cách chatbot hiểu một câu hỏi
 
 1. **Làm sạch:** bỏ dấu, sửa lỗi gõ ở các từ như “hastag”, thay từ đồng nghĩa.
 2. **Nhận lệnh:** tách riêng lời chào, yêu cầu viết bài, xin ý tưởng và yêu cầu làm trọn bộ 7 ngày.
 3. **Tính xác suất:** mô hình hồi quy softmax với 7.000 đặc trưng (từ, cụm từ, từ có dấu) cho điểm 35 chủ đề và nhóm “ngoài lĩnh vực”. Mô hình chạy trên trình duyệt, không cần mạng.
-4. **Gộp điểm:** 75% từ mô hình, 25% từ độ khớp từ khóa (TF-IDF).
+4. **Gộp điểm:** 60% từ mô hình, 40% từ độ khớp từ khóa (TF-IDF).
 5. **Quyết định:** điểm đủ cao thì trả lời; chưa chắc thì hỏi lại kèm ba chủ đề gần nhất; ngoài lĩnh vực thì nói rõ là không có dữ liệu.
 6. **Trả lời:** lấy nội dung từ kho tri thức riêng kèm ví dụ và nguồn. Chatbot không gọi Gemini hay dịch vụ AI nào khác khi chạy.
 
@@ -37,21 +37,24 @@ Người dùng nhập tên, sản phẩm, giá và tối đa ba điểm nổi b�
 
 ## Kết quả kiểm thử
 
-Bộ chấm điểm được cất riêng trước khi huấn luyện, chỉ mở sau khi đã chốt mô hình, và không câu nào trùng hoặc gần trùng với câu dạy bot.
+| Vòng chấm | Số câu | Bản đầu | Bản hiện tại |
+| --- | --- | --- | --- |
+| Vòng 1 | 211 | 76 (36,0%) | 163 (77,3%) |
+| Vòng 2, bản đang dùng | 168 | 58 (34,5%) | 117 (69,6%) |
 
-| Trên 355 câu chưa từng học | Bản đầu | Bản hiện tại |
-| --- | --- | --- |
-| Đúng tất cả | 166 (46,8%) | 322 (90,7%) |
-| Bộ của Gemini 3.6 Flash, 190 câu | 108 (56,8%) | 185 (97,4%) |
-| Bộ của Gemini 3.5 Flash Lite, 165 câu | 58 (35,2%) | 137 (83,0%) |
+Con số nên trích là **69,6%**, đo trên đúng bản đang chạy. Kết quả vòng 2 gồm:
 
-Sau khi chấm, hai lỗi nhận lệnh được sửa và kết quả thành 324/355 (91,3%). Nút “Chạy kiểm thử” trong chatbot hiện con số này. Con số nên trích là 90,7%, vì đó là lần chấm khi chưa biết đề.
+- 138 câu thuộc lĩnh vực: đúng 93 câu, bản đầu đúng 28 câu.
+- Mục đúng nằm trong ba mục gần nhất ở 130/138 câu. Khi chưa chắc, bot hiện các mục này thành nút để người dùng chọn.
+- 30 câu ngoài lĩnh vực: bot nhận ra 24 câu, bản đầu nhận ra cả 30 câu.
 
-- Trong 280 câu thuộc lĩnh vực, bản hiện tại đúng 250 câu và bản đầu đúng 93 câu (tính sau khi sửa hai lỗi).
-- Chủ đề đúng nằm trong ba kết quả đầu ở 274/280 câu.
-- Bot nhận ra 74/75 câu ngoài lĩnh vực.
+Cách chấm:
 
-Bản đầu chỉ có 19 chủ đề, nên các câu về 16 chủ đề mới đều bị tính sai cho bản đầu.
+1. **Vòng 1:** câu chấm được soạn và cất trước khi soạn câu dạy bot, chỉ mở sau khi chốt mô hình.
+2. **Giữa hai vòng:** các câu vòng 1 đã xem nên chuyển thành câu dạy, soạn thêm câu dạy rồi dạy lại.
+3. **Vòng 2:** chốt mô hình trước rồi mới soạn 170 câu mới, bỏ 2 câu gần trùng với câu đã dùng, và chấm một lần. Mô hình không sửa gì sau đó.
+
+Vòng 2 dùng câu khó hơn, nhiều tình huống lạ, nên không so trực tiếp được với vòng 1. Bản đầu chỉ có 19 chủ đề nên bị tính sai ở 16 chủ đề mới. Nút “Chạy kiểm thử” trong chatbot chấm lại được ngay bộ vòng 2.
 
 ### Kiểm tra trên trình duyệt
 
@@ -59,7 +62,8 @@ Bản đầu chỉ có 19 chủ đề, nên các câu về 16 chủ đề mới 
 
 ## Giới hạn
 
-- Câu dạy và câu chấm đều do các mô hình Gemini soạn. Người dùng thật có thể hỏi khác, nên kết quả thực tế có thể thấp hơn.
+- Câu dạy và câu chấm đều do Claude soạn, chưa có câu của người dùng thật, nên kết quả thực tế có thể khác.
+- Bot còn hay nhầm khi câu hỏi tả tình huống mà không nhắc từ chuyên ngành, ví dụ “khách tố quán có gián trong đồ ăn”.
 - Phép đo chỉ cho biết bot tìm đúng chủ đề hay không. Chất lượng bài viết mới được đọc bằng mắt, chưa chấm điểm.
 - Video xuất tốt trên Chromium. Chưa thử trên Safari và iPhone.
 - Phần luật tóm tắt từ bài giải thích, chưa đối chiếu văn bản luật gốc.

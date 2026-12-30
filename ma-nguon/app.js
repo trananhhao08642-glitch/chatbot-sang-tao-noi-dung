@@ -77,7 +77,8 @@ function handle(q){st.n++;var r=understand(q,st);H[H.length-1].route=label(r);H[
   if(r.t==="kb"||r.t==="ex"){st.topic=r.d.id;side();var rel=related(r.all,r.d);
     return say("b",answerKB(r.d,r.t==="ex"),{src:r.d.s.length?"Kho tri thức, có nguồn tham khảo":"Kho tri thức",links:r.d.s,opts:rel,fb:true})}
   if(r.t==="suggest")return say("b","Mình chưa chắc ý bạn. Bạn muốn hỏi mục nào?",{opts:r.all.slice(0,3).map(function(x){return x.d.id}),hand:q});
-  say("b","Câu này nằm ngoài những gì mình có dữ liệu, nên mình không trả lời bừa. Mình chuyên về sáng tạo nội dung: caption, video, hashtag, kế hoạch đăng, đo hiệu quả.",{hand:q})}
+  var near=r.dom?r.all.slice(0,3).map(function(x){return x.d.id}):[];
+  say("b","Câu này nằm ngoài những gì mình có dữ liệu, nên mình không trả lời bừa. Mình chuyên về sáng tạo nội dung: caption, video, hashtag, kế hoạch đăng, đo hiệu quả."+(near.length?" Nếu bạn định hỏi về nội dung, thử một mục gần nhất dưới đây.":""),{opts:near,hand:q})}
 function sendMsg(){if(busy)return busy();var v=$("in").value.trim();if(!v)return;$("in").value="";grow();submit(v)}
 function submit(v){if(busy)return;go("chat");say("u",v);handle(v)}
 /* ---- Chuyển trang ---- */
@@ -95,7 +96,7 @@ $("kq").oninput=kbList;$("kbn").textContent=KB.length+" chủ đề, mục nào 
 /* ---- Kiểm thử, xuất dữ liệu ---- */
 var LAST=[];
 function pct(r){var k=r.filter(function(x){return x.ok}).length;return k+"/"+r.length+" ("+(k/r.length*100).toFixed(1).replace(".",",")+"%)"}
-$("runtest").onclick=function(){LAST=[];var o=$("tout");o.textContent="";SETS.forEach(function(s){var r=evalSet(s[1]);r.forEach(function(x){x.set=s[0];LAST.push(x)});var k=r.filter(function(x){return x.ok}).length,d=document.createElement("div");d.className="bar";d.innerHTML="<span><b></b><em></em></span><i></i>";d.querySelector("b").textContent=s[0];d.querySelector("em").textContent=pct(r);d.lastChild.style.setProperty("--w",k/r.length*100+"%");o.appendChild(d)});var h=document.createElement("p");h.className="hint";h.textContent="Đo việc tìm đúng mục, không đo chất lượng bài viết. Chỉ hàng đầu là câu bot chưa từng học; ba hàng sau đã dùng để dạy bot.";o.appendChild(h);$("dltest").disabled=false};
+$("runtest").onclick=function(){LAST=[];var o=$("tout");o.textContent="";SETS.forEach(function(s){var r=evalSet(s[1]);r.forEach(function(x){x.set=s[0];LAST.push(x)});var k=r.filter(function(x){return x.ok}).length,d=document.createElement("div");d.className="bar";d.innerHTML="<span><b></b><em></em></span><i></i>";d.querySelector("b").textContent=s[0];d.querySelector("em").textContent=pct(r);d.lastChild.style.setProperty("--w",k/r.length*100+"%");o.appendChild(d)});var h=document.createElement("p");h.className="hint";h.textContent="Đo việc tìm đúng mục, không đo chất lượng bài viết. Chỉ hàng đầu là câu bot chưa từng học; hai hàng sau đã dùng khi dạy hoặc chỉnh bot.";o.appendChild(h);$("dltest").disabled=false};
 function csv(rows){return rows.map(function(r){return r.map(function(c){c=String(c==null?"":c);if(/^[=+\-@]/.test(c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(",")}).join("\r\n")}
 $("dltest").onclick=function(){save("ket-qua-kiem-thu.csv",csv([["Bộ","Câu hỏi","Mục đúng","Bot chọn","Kết quả","3 mục gần nhất"]].concat(LAST.map(function(x){return[x.set,x.q,x.want,x.got,x.ok?"Đúng":"Sai",x.top3.join(" ")]}))),"text/csv")};
 $("dlchat").onclick=function(){save("hoi-thoai.csv",csv([["Thời gian","Ai nói","Nội dung","Bot hiểu là","Điểm khớp","Đánh giá","Nguồn"]].concat(H.map(function(m){return[m.at,m.w==="u"?"Người dùng":"Chatbot",m.t,m.route,m.score,m.fb,(m.meta||{}).src]}))),"text/csv")};
